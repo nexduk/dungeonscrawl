@@ -1,3 +1,23 @@
 [gd_scene format=3 uid="uid://d21ft6crsmlha"]
 
+[ext_resource type="Script" uid="uid://clut28a0a07hs" path="res://dm_camera.gd" id="1_r77kf"]
+[ext_resource type="Texture2D" uid="uid://51yppvydgn7n" path="res://assets/cursor/cursor_place_box.png" id="2_3gdo0"]
+[ext_resource type="Script" uid="uid://d1bqii73qbwee" path="res://walls/wall_manager.gd" id="2_r77kf"]
+
 [node name="Node" type="Node" unique_id=597547192]
+
+[node name="Camera" type="Camera2D" parent="." unique_id=355633849 node_paths=PackedStringArray("manager")]
+zoom = Vector2(15, 15)
+script = ExtResource("1_r77kf")
+manager = NodePath("../Wall Manager")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="Camera" unique_id=459865596]
+
+[node name="Sprite2D" type="Sprite2D" parent="Camera/CanvasLayer" unique_id=1188454004]
+position = Vector2(911, 510)
+texture = ExtResource("2_3gdo0")
+
+[node name="Wall Manager" type="Node2D" parent="." unique_id=141259697 node_paths=PackedStringArray("cam")]
+script = ExtResource("2_r77kf")
+grid_color = Color(0.27752772, 0.27752775, 0.27752766, 1)
+cam = NodePath("../Camera")
